@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts RPG App - Simbologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      font-family: 'Inter', sans-serif;
+      --main-bg: #f7e8c3;
+      --theme-bg: #e5d5ac;
+      --theme-secondary-bg: #d9c49a;
+      --theme-primary: #7b3f00;
+      --theme-secondary: #333333;
+      --theme-button-hover: #5c3000;
+    }
+
+    body {
+      background-color: var(--main-bg);
+      color: var(--theme-secondary);
+      transition: background-color 0.3s ease;
+    }
+
+    body[data-theme="default"] {
+      color: var(--theme-secondary);
+    }
+
+    body[data-theme="gryffindor"] {
+      --theme-primary: #991b1b;
+      --theme-secondary: #fcd34d;
+      --main-bg: #3f1010;
+      --theme-bg: #2b0b0b;
+      --theme-secondary-bg: #4b1616;
+      --theme-button-hover: #7f1d1d;
+      color: white;
+    }
+
+    body[data-theme="ravenclaw"] {
+      --theme-primary: #1d4ed8;
+      --theme-secondary: #9ca3af;
+      --main-bg: #0e1e4a;
+      --theme-bg: #091a3e;
+      --theme-secondary-bg: #152b57;
+      --theme-button-hover: #1e40af;
+      color: white;
+    }
+
+    body[data-theme="hufflepuff"] {
+      --theme-primary: #d97706;
+      --theme-secondary: #fcd34d;
+      --main-bg: #4d2d05;
+      --theme-bg: #382104;
+      --theme-secondary-bg: #5c3506;
+      --theme-button-hover: #b45309;
+      color: white;
+    }
+
+    body[data-theme="slytherin"] {
+      --theme-primary: #065f46;
+      --theme-secondary: #9ca3af;
+      --main-bg: #093c2c;
+      --theme-bg: #072a20;
+      --theme-secondary-bg: #114e38;
+      --theme-button-hover: #047857;
+      color: white;
+    }
+
+    .dice-button {
+      background-color: var(--theme-primary);
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      color: white;
+      font-weight: bold;
+      padding: 1rem 0;
+      transition: all 0.15s ease-in-out;
+    }
+
+    .dice-button:hover {
+      background-color: var(--theme-button-hover);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .dice-button:active {
+      box-shadow: none;
+      transform: translateY(0);
+    }
+
+    .header-bg,
+    .dice-panel-bg {
+      background-color: var(--theme-bg);
+      border-color: var(--theme-primary);
+    }
+
+    .secondary-panel-bg {
+      background-color: var(--theme-secondary-bg);
+      color: var(--theme-secondary);
+    }
+
+    .qty-input {
+      background-color: var(--theme-secondary-bg);
+      border: 1px solid var(--theme-primary);
+      color: var(--theme-secondary);
+      flex-grow: 1;
+      font-weight: bold;
+      height: 40px;
+      padding: 0.5rem 0.25rem;
+      text-align: center;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-btn {
+      background-color: var(--theme-primary);
+      color: white;
+      font-size: 1.5rem;
+      height: 40px;
+      line-height: 1;
+      transition: background-color 0.1s;
+      width: 40px;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--theme-button-hover);
+    }
+
+    .qty-btn:first-child {
+      border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    .qty-btn:last-child {
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .qty-input {
+      border-radius: 0;
+    }
+
+    body[data-theme="gryffindor"] .qty-input,
+    body[data-theme="ravenclaw"] .qty-input,
+    body[data-theme="hufflepuff"] .qty-input,
+    body[data-theme="slytherin"] .qty-input {
+      color: white;
+    }
+
+    .theme-highlight-text {
+      color: var(--theme-secondary);
+    }
+
+    .app-logo {
+      color: var(--theme-secondary);
+    }
+
+    .total-result-text,
+    .roll-detail-text {
+      color: var(--theme-primary);
+    }
+
+    .house-link {
+      color: var(--theme-secondary);
+    }
+
+    .house-link:hover {
+      color: var(--theme-primary);
+    }
+
+    .mobile-menu-bg {
+      background-color: var(--main-bg);
+    }
+
+    .theme-border {
+      border-color: var(--theme-primary);
+    }
+
+    #result-display {
+      align-items: center;
+      border-width: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100px;
+    }
+
+    .symbol-roll-individual {
+      font-size: 1.5rem;
+      line-height: 1;
+      margin: 2px 0;
+      padding: 0 0.25rem;
+    }
+
+    .individual-roll-column {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen" data-theme="default">
+  <header class="header-bg p-4 shadow-xl sticky top-0 z-20 border-b theme-border">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#" class="text-2xl font-extrabold app-logo" data-theme-trigger="default">Hogwarts RPG</a>
+
+      <nav class="hidden md:flex space-x-6 items-center" id="desktop-nav">
+        <a href="#" data-theme-trigger="gryffindor" class="house-link font-medium transition duration-150">Grifinória</a>
+        <a href="#" data-theme-trigger="ravenclaw" class="house-link font-medium transition duration-150">Corvinal</a>
+        <a href="#" data-theme-trigger="hufflepuff" class="house-link font-medium transition duration-150">Lufa-Lufa</a>
+        <a href="#" data-theme-trigger="slytherin" class="house-link font-medium transition duration-150">Sonserina</a>
+      </nav>
+
+      <button
+        id="menu-button"
+        class="md:hidden p-2 rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition duration-150"
+        aria-label="Abrir Menu"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="hidden md:hidden mobile-menu-bg w-full z-10 absolute shadow-2xl border-b border-gray-700">
+    <div class="flex flex-col p-4 space-y-2">
+      <a href="#" data-theme-trigger="gryffindor" class="block p-3 text-lg font-medium hover:bg-gray-700 rounded-lg transition duration-150 house-link">Grifinória</a>
+      <a href="#" data-theme-trigger="ravenclaw" class="block p-3 text-lg font-medium hover:bg-gray-700 rounded-lg transition duration-150 house-link">Corvinal</a>
+      <a href="#" data-theme-trigger="hufflepuff" class="block p-3 text-lg font-medium hover:bg-gray-700 rounded-lg transition duration-150 house-link">Lufa-Lufa</a>
+      <a href="#" data-theme-trigger="slytherin" class="block p-3 text-lg font-medium hover:bg-gray-700 rounded-lg transition duration-150 house-link">Sonserina</a>
+    </div>
+  </div>
+
+  <main class="max-w-xl mx-auto p-8 pb-36">
+    <h1 class="text-3xl font-bold mb-6 theme-highlight-text text-center">Lance seus Feitiços!</h1>
+
+    <div id="result-display" class="dice-panel-bg p-6 rounded-xl shadow-lg theme-border mb-8 text-center">
+      <p id="roll-output" class="text-xl font-semibold">Selecione a quantidade de dados e clique em ROLAR DADOS!</p>
+    </div>
+
+    <div class="hidden md:block dice-panel-bg p-6 rounded-xl shadow-2xl theme-border space-y-6">
+      <p class="text-gray-500 text-sm">Os controles de rolagem estão fixos no rodapé para melhor uso em dispositivos móveis.</p>
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 w-full header-bg shadow-2xl p-4 z-50 border-t theme-border">
+    <div class="max-w-xl mx-auto space-y-4">
+      <div class="grid grid-cols-3 gap-3">
+        <div class="flex flex-col items-center">
+          <div class="flex items-center w-full secondary-panel-bg rounded-lg mb-2 shadow-md">
+            <button class="qty-btn" data-qty-control="qty-d6" data-qty-delta="-1">-</button>
+            <input
+              type="number"
+              id="qty-d6"
+              value="0"
+              min="0"
+              max="10"
+              class="qty-input focus:ring-0 focus:outline-none"
+            />
+            <button class="qty-btn" data-qty-control="qty-d6" data-qty-delta="1">+</button>
+          </div>
+          <span class="text-3xl font-bold total-result-text">D6</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="flex items-center w-full secondary-panel-bg rounded-lg mb-2 shadow-md">
+            <button class="qty-btn" data-qty-control="qty-d10" data-qty-delta="-1">-</button>
+            <input
+              type="number"
+              id="qty-d10"
+              value="0"
+              min="0"
+              max="10"
+              class="qty-input focus:ring-0 focus:outline-none"
+            />
+            <button class="qty-btn" data-qty-control="qty-d10" data-qty-delta="1">+</button>
+          </div>
+          <span class="text-3xl font-bold total-result-text">D10</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <div class="flex items-center w-full secondary-panel-bg rounded-lg mb-2 shadow-md">
+            <button class="qty-btn" data-qty-control="qty-d12" data-qty-delta="-1">-</button>
+            <input
+              type="number"
+              id="qty-d12"
+              value="0"
+              min="0"
+              max="10"
+              class="qty-input focus:ring-0 focus:outline-none"
+            />
+            <button class="qty-btn" data-qty-control="qty-d12" data-qty-delta="1">+</button>
+          </div>
+          <span class="text-3xl font-bold total-result-text">D12</span>
+        </div>
+      </div>
+
+      <button id="master-roll-button" class="dice-button w-full py-3 text-2xl">ROLAR DADOS</button>
+    </div>
+  </footer>
+
+  <script>
+    const SYMBOL = {
+      CORUJA: '🦉',
+      CERVO: '🦌',
+      JOANINHA: '🐞',
+      NADA: '❌',
+    };
+
+    const SYMBOL_SEPARATOR = ' ';
+
+    const DICE_CONFIG = [
+      { label: 'D6', sides: 6, inputId: 'qty-d6' },
+      { label: 'D10', sides: 10, inputId: 'qty-d10' },
+      { label: 'D12', sides: 12, inputId: 'qty-d12' },
+    ];
+
+    const DICE_FACES = {
+      6: [
+        SYMBOL.NADA,
+        SYMBOL.NADA,
+        SYMBOL.CORUJA,
+        SYMBOL.JOANINHA,
+        SYMBOL.CORUJA,
+        `${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+      ],
+      10: [
+        SYMBOL.CORUJA,
+        SYMBOL.JOANINHA,
+        SYMBOL.NADA,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}`,
+        `${SYMBOL.CORUJA}${SYMBOL_SEPARATOR}${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.JOANINHA}`,
+        `${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.JOANINHA}`,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        SYMBOL.CORUJA,
+        SYMBOL.NADA,
+      ],
+      12: [
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}`,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        SYMBOL.NADA,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.JOANINHA}`,
+        `${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.JOANINHA}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        `${SYMBOL.CORUJA}${SYMBOL_SEPARATOR}${SYMBOL.CORUJA}`,
+        SYMBOL.JOANINHA,
+        SYMBOL.CORUJA,
+        `${SYMBOL.CORUJA}${SYMBOL_SEPARATOR}${SYMBOL.CERVO}`,
+        SYMBOL.CORUJA,
+        SYMBOL.NADA,
+      ],
+    };
+
+    const EMOJI_REGEX = /([\u{1F300}-\u{1F6FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}])/gu;
+    const MAX_QTY = 10;
+
+    const menuButton = document.getElementById('menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const outputElement = document.getElementById('roll-output');
+    const rollButton = document.getElementById('master-roll-button');
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    const toggleMobileMenu = () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('block');
+    };
+
+    const closeMobileMenu = () => {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('block');
+    };
+
+    const setTheme = (house) => {
+      document.body.setAttribute('data-theme', house);
+      localStorage.setItem('hogwartsTheme', house);
+      closeMobileMenu();
+    };
+
+    const loadTheme = () => {
+      const savedTheme = localStorage.getItem('hogwartsTheme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+    };
+
+    const rollSingleType = (sides) => {
+      const faces = DICE_FACES[sides];
+      const randomIndex = Math.floor(Math.random() * faces.length);
+      return faces[randomIndex];
+    };
+
+    const parseSymbols = (faceResult, counters) => {
+      if (!faceResult) return;
+      const symbols = faceResult.match(EMOJI_REGEX);
+      if (!symbols) return;
+
+      symbols.forEach((symbol) => {
+        if (symbol === SYMBOL.CORUJA) counters.coruja += 1;
+        else if (symbol === SYMBOL.CERVO) counters.cervo += 1;
+        else if (symbol === SYMBOL.JOANINHA) counters.joaninha += 1;
+        else if (symbol === SYMBOL.NADA) counters.nada += 1;
+      });
+    };
+
+    const renderIndividualRollColumn = (type, rolls) => {
+      if (!rolls.length) {
+        return `
+          <div class="individual-roll-column">
+            <h3 class="text-xl font-bold roll-detail-text mb-2 border-b border-gray-400 pb-1 w-full">${type}</h3>
+            <p class="text-xs text-gray-500 opacity-60 mt-1">Nenhum ${type} rolado.</p>
+          </div>
+        `;
+      }
+
+      const rollItems = rolls
+        .map((roll) => `<span class="symbol-roll-individual theme-highlight-text">${roll}</span>`)
+        .join('');
+
+      return `
+        <div class="individual-roll-column">
+          <h3 class="text-xl font-bold roll-detail-text mb-2 border-b border-gray-400 pb-1 w-full">${type} (${rolls.length})</h3>
+          <div class="flex flex-col items-center w-full">
+            ${rollItems}
+          </div>
+        </div>
+      `;
+    };
+
+    const performMasterRoll = () => {
+      const symbolCounters = { coruja: 0, cervo: 0, joaninha: 0, nada: 0 };
+      const totalRolls = [];
+
+      DICE_CONFIG.forEach(({ label, sides, inputId }) => {
+        const qty = parseInt(document.getElementById(inputId).value, 10) || 0;
+        if (qty <= 0) return;
+
+        for (let i = 0; i < qty; i += 1) {
+          const result = rollSingleType(sides);
+          totalRolls.push({ type: label, result });
+          parseSymbols(result, symbolCounters);
+        }
+      });
+
+      if (!totalRolls.length) {
+        outputElement.innerHTML = '<p class="text-xl text-yellow-500 font-semibold">Selecione pelo menos um dado para rolar.</p>';
+        return;
+      }
+
+      const totalSymbols = totalRolls.length;
+
+      const symbolSummaryHtml = `
+        <p class="text-xl">Total Geral de Símbolos:</p>
+        <p class="text-6xl font-extrabold total-result-text mt-2 mb-4">${totalSymbols}</p>
+
+        <p class="text-xl font-bold mb-3">Contagem por Tipo:</p>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4">
+          <div class="flex items-center text-3xl total-result-text">
+            ${SYMBOL.CORUJA}: <span class="font-extrabold ml-2">${symbolCounters.coruja}</span>
+          </div>
+          <div class="flex items-center text-3xl total-result-text">
+            ${SYMBOL.CERVO}: <span class="font-extrabold ml-2">${symbolCounters.cervo}</span>
+          </div>
+          <div class="flex items-center text-3xl total-result-text">
+            ${SYMBOL.JOANINHA}: <span class="font-extrabold ml-2">${symbolCounters.joaninha}</span>
+          </div>
+          <div class="flex items-center text-3xl total-result-text">
+            ${SYMBOL.NADA}: <span class="font-extrabold ml-2">${symbolCounters.nada}</span>
+          </div>
+        </div>
+      `;
+
+      const groupedRolls = totalRolls.reduce((acc, roll) => {
+        acc[roll.type] = acc[roll.type] || [];
+        acc[roll.type].push(roll.result);
+        return acc;
+      }, {});
+
+      const individualRollsHtml = `
+        <p class="text-sm font-semibold border-t pt-4 mt-4 border-gray-400 w-full text-center">Rolagens Individuais:</p>
+        <div class="grid grid-cols-3 gap-2 w-full mt-4 p-2 secondary-panel-bg rounded-xl shadow-inner">
+          ${renderIndividualRollColumn('D6', groupedRolls.D6 || [])}
+          ${renderIndividualRollColumn('D10', groupedRolls.D10 || [])}
+          ${renderIndividualRollColumn('D12', groupedRolls.D12 || [])}
+        </div>
+      `;
+
+      outputElement.innerHTML = symbolSummaryHtml + individualRollsHtml;
+    };
+
+    const setQtyValue = (inputId, value) => {
+      const qtyInput = document.getElementById(inputId);
+      qtyInput.value = clamp(value, 0, MAX_QTY);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+
+      menuButton.addEventListener('click', toggleMobileMenu);
+      rollButton.addEventListener('click', performMasterRoll);
+
+      document.querySelectorAll('[data-theme-trigger]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          setTheme(link.dataset.themeTrigger);
+        });
+      });
+
+      document.querySelectorAll('[data-qty-control]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const inputId = button.dataset.qtyControl;
+          const delta = parseInt(button.dataset.qtyDelta, 10) || 0;
+          const current = parseInt(document.getElementById(inputId).value, 10) || 0;
+          setQtyValue(inputId, current + delta);
+        });
+      });
+
+      document.querySelectorAll('.qty-input').forEach((input) => {
+        input.addEventListener('change', () => {
+          const numericValue = parseInt(input.value, 10) || 0;
+          input.value = clamp(numericValue, 0, MAX_QTY);
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+          closeMobileMenu();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
